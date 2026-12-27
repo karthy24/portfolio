@@ -33,7 +33,7 @@ export const skills = [
     icon: '📊',
     color: 'from-emerald-500 to-teal-600',
     border: 'border-emerald-500/30',
-    items: ['Power BI', 'Advanced Excel', 'Data Analytics', 'Data Visualization','Data Modelling],
+    items: ['Power BI', 'Advanced Excel', 'Data Analytics', 'Data Visualization','Data Modelling'],
   },
   {
     category: 'Digital Marketing',
@@ -158,7 +158,7 @@ export const education = [
     degree: 'Bachelor of Engineering (Computer Science and Engineering)',
     institution: 'National Engineering College, Kovilpatti',
     period: '2023 – 2026',
-    status: 'In Progress',
+    status: 'Completed',
     icon: '🎓',
     accent: '#14b8a6',
     highlights: [
