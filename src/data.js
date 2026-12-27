@@ -33,21 +33,21 @@ export const skills = [
     icon: '📊',
     color: 'from-emerald-500 to-teal-600',
     border: 'border-emerald-500/30',
-    items: ['Power BI', 'Advanced Excel', 'Data Analytics', 'Data Visualization'],
+    items: ['Power BI', 'Advanced Excel', 'Data Analytics', 'Data Visualization','Data Modelling],
   },
   {
     category: 'Digital Marketing',
     icon: '📈',
     color: 'from-amber-500 to-orange-600',
     border: 'border-amber-500/30',
-    items: ['SEO', 'Google Ads', 'Google Analytics', 'Google Search Console', 'Google Tag Manager'],
+    items: ['SEO', 'Google Ads', 'Google Analytics', 'Google Search Console', 'Google Tag Manager','Meta Ads','Poster Designing'],
   },
   {
     category: 'Languages & Tools',
     icon: '🛠️',
     color: 'from-rose-500 to-pink-600',
     border: 'border-rose-500/30',
-    items: ['Java', 'Python (Basic)', 'Git', 'GitHub', 'VS Code', 'Figma'],
+    items: ['Java','C','C++' 'Python', 'Git', 'GitHub', 'VS Code', 'Figma','Canva'],
   },
 ];
 
