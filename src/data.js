@@ -47,7 +47,7 @@ export const skills = [
     icon: '🛠️',
     color: 'from-rose-500 to-pink-600',
     border: 'border-rose-500/30',
-    items: ['Java','C','C++' 'Python', 'Git', 'GitHub', 'VS Code', 'Figma','Canva'],
+    items: ['Java', 'C', 'C++', 'Python', 'Git', 'GitHub', 'VS Code', 'Figma', 'Canva'],
   },
 ];
 
