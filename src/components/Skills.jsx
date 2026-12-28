@@ -68,7 +68,7 @@ export default function Skills() {
           {skills.map((category, idx) => (
             <div
               key={category.category}
-              className="skill-card opacity-0 p-8 border border-white/10 bg-white/[0.015] hover:border-white/25 hover:bg-white/[0.03] transition-all duration-300 flex flex-col justify-between shadow-xl"
+              className="skill-card opacity-0 p-8 border border-white/10 border-t-white/20 bg-white/[0.02] backdrop-blur-md hover:border-white/25 hover:bg-white/[0.035] transition-all duration-300 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
             >
               <div>
                 {/* Number & Category Name */}

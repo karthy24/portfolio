@@ -108,7 +108,7 @@ export default function Education() {
           {education.map((item, idx) => (
             <div
               key={item.degree}
-              className="group relative border border-white/10 hover:border-primary-400/40 bg-white/[0.015] hover:bg-white/[0.03] transition-all duration-500 overflow-hidden shadow-xl"
+              className="group relative border border-white/10 border-t-white/20 hover:border-primary-400/40 bg-white/[0.02] backdrop-blur-md hover:bg-white/[0.035] transition-all duration-300 overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
             >
               <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 p-6 sm:p-10 items-center">
                 

@@ -70,7 +70,7 @@ export default function Projects() {
             return (
               <div
                 key={project.title}
-                className="project-card opacity-0 group relative border border-white/10 hover:border-white/30 bg-white/[0.015] hover:bg-white/[0.03] transition-all duration-500 overflow-hidden shadow-2xl"
+                className="project-card opacity-0 group relative border border-white/10 border-t-white/20 hover:border-white/30 bg-white/[0.02] backdrop-blur-md hover:bg-white/[0.035] transition-all duration-300 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
               >
                 <div className="grid lg:grid-cols-12 gap-8 p-8 sm:p-12 items-center">
                   {/* Left Column: Number + Info */}

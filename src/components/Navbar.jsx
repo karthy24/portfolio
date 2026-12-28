@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { animated, useTransition } from '@react-spring/web';
 import { personal } from '../data';
 
 const navItems = [
@@ -39,12 +40,20 @@ export default function Navbar() {
     setMenuOpen(false);
   };
 
+  // Critically damped spring transition for the mobile sheet (interruptible)
+  const drawerTransition = useTransition(menuOpen, {
+    from: { opacity: 0, transform: 'translateY(-8px) scale(0.98)' },
+    enter: { opacity: 1, transform: 'translateY(0px) scale(1)' },
+    leave: { opacity: 0, transform: 'translateY(-8px) scale(0.98)' },
+    config: { tension: 340, friction: 32 },
+  });
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-dark-950/85 backdrop-blur-md border-b border-white/10 py-3.5'
-          : 'py-6 border-b border-transparent'
+          ? 'bg-dark-950/75 backdrop-blur-xl backdrop-saturate-[180%] shadow-[0_12px_32px_rgba(0,0,0,0.45)] py-3.5'
+          : 'py-6'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 sm:px-12 md:px-16 flex items-center justify-between">
@@ -105,33 +114,47 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Drawer */}
-      {menuOpen && (
-        <div className="md:hidden bg-dark-950/95 backdrop-blur-xl border-b border-white/10 px-6 py-8">
-          <ul className="space-y-4 font-mono text-sm uppercase tracking-wider">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <button
-                  onClick={() => scrollTo(item.id)}
-                  className="w-full text-left py-2 flex items-center justify-between text-neutral-300 hover:text-white border-b border-white/5"
-                >
-                  <span className="tracking-widest">{item.label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 pt-4 border-t border-white/10">
-            <a
-              href={personal.resume}
-              target="_blank"
-              rel="noreferrer"
-              download="Karthikeyan-N-Resume.pdf"
-              className="block w-full text-center py-3 bg-white text-dark-950 font-mono text-xs font-bold uppercase tracking-wider"
+      {/* Soft scroll-edge gradient instead of hard divider */}
+      {scrolled && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 right-0 -bottom-4 h-4 bg-gradient-to-b from-dark-950/60 to-transparent"
+        />
+      )}
+
+      {/* Mobile Drawer (Spring-animated & interruptible) */}
+      {drawerTransition(
+        (style, item) =>
+          item && (
+            <animated.div
+              style={style}
+              className="md:hidden origin-top bg-dark-950/90 backdrop-blur-2xl backdrop-saturate-[180%] border-t border-white/15 border-b border-white/10 px-6 py-8 shadow-2xl"
             >
-              Download CV ↗
-            </a>
-          </div>
-        </div>
+              <ul className="space-y-4 font-mono text-sm uppercase tracking-wider">
+                {navItems.map((navItem) => (
+                  <li key={navItem.id}>
+                    <button
+                      onClick={() => scrollTo(navItem.id)}
+                      className="w-full text-left py-2 flex items-center justify-between text-neutral-300 hover:text-white border-b border-white/5 transition-colors"
+                    >
+                      <span className="tracking-widest">{navItem.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 pt-4 border-t border-white/10">
+                <a
+                  href={personal.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  download="Karthikeyan-N-Resume.pdf"
+                  className="block w-full text-center py-3 bg-white text-dark-950 font-mono text-xs font-bold uppercase tracking-wider"
+                >
+                  Download CV ↗
+                </a>
+              </div>
+            </animated.div>
+          )
       )}
     </header>
   );
